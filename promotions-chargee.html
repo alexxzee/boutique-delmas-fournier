@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotions | Delmas &amp; Fournier</title>
+<style>
+body{margin:0;font:18px/1.5 Arial,Helvetica,sans-serif;color:#1d2328;background:#fff6e0}
+header{padding:12px 24px;background:#fff;border-bottom:1px solid #d5dbe1}
+.logo{font-weight:700;font-size:22px;color:#1f3a4d;text-decoration:none}
+.defile{background:#c0392b;color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;padding:6px 0}
+.defile span{display:inline-block;padding-left:100%;animation:defile 9s linear infinite}
+@keyframes defile{to{transform:translateX(-100%)}}
+.bandeau{position:relative;height:150px;overflow:hidden;background:#1f3a4d;color:#fff}
+.bandeau div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;opacity:0;animation:fondu 9s infinite}
+.bandeau div:nth-child(2){animation-delay:3s;background:#e07b00}
+.bandeau div:nth-child(3){animation-delay:6s;background:#5b2a86}
+@keyframes fondu{0%,30%{opacity:1}33%,100%{opacity:0}}
+h1{font-size:32px;margin:20px 24px 0;animation:clignote 1s steps(2) infinite}
+@keyframes clignote{50%{color:#c0392b}}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 24px 120px}
+.carte{position:relative;background:#fff;border:2px dashed #c0392b;border-radius:8px;padding:16px;animation:pouls 1.4s ease-in-out infinite}
+@keyframes pouls{50%{transform:scale(1.03)}}
+.carte h2{font-size:20px;margin:24px 0 4px}
+.prix{font-size:26px;font-weight:700;color:#c0392b}
+.badge{position:absolute;top:-10px;right:-10px;background:#ffd400;color:#000;font-weight:700;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;transform:rotate(12deg);animation:clignote2 .8s steps(2) infinite}
+@keyframes clignote2{50%{background:#ff5e00;color:#fff}}
+.livraison{font-size:14px;color:#8a8a8a;margin:6px 0 0}
+.discret{font-size:14px;color:#8a8a8a}
+.chat{position:fixed;right:20px;bottom:20px;background:#1f3a4d;color:#fff;border-radius:30px;padding:14px 22px;font-weight:700;animation:rebond 1.2s infinite}
+@keyframes rebond{50%{transform:translateY(-14px)}}
+.newsletter{position:fixed;left:0;right:0;bottom:0;background:#5b2a86;color:#fff;padding:14px 24px;font-weight:700;z-index:5}
+.voile{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10;align-items:center;justify-content:center}
+.voile.ouvert{display:flex}
+.fenetre{background:#fff;max-width:420px;padding:28px;border-radius:10px;position:relative;text-align:center}
+.fenetre h2{margin:0 0 8px}
+.fermer{position:absolute;top:2px;right:6px;border:0;background:none;font-size:14px;color:#aaa;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Delmas &amp; Fournier</a></header>
+<div class="defile"><span>PROMOTIONS EXCEPTIONNELLES : jusqu’à -40 % sur une sélection d’outils, offre limitée, profitez-en vite !</span></div>
+<div class="bandeau"><div>Soldes d’hiver -40 %</div><div>Dernières pièces à prix cassé</div><div>Offre flash cette semaine</div></div>
+<h1>Promotions du moment</h1>
+<section class="grille">
+<article class="carte"><div class="badge">-30 %</div><h2>Perceuse-visseuse 18 V</h2><p class="prix">129,00 €</p><p class="livraison">Livraison sous 4 jours ouvrés</p></article>
+<article class="carte"><div class="badge">-30 %</div><h2>Meuleuse d’angle 125 mm</h2><p class="prix">89,00 €</p><p class="livraison">Livraison sous 2 jours ouvrés</p></article>
+<article class="carte"><div class="badge">-30 %</div><h2>Scie circulaire 190 mm</h2><p class="prix">159,00 €</p><p class="livraison">Livraison sous 6 jours ouvrés</p></article>
+<article class="carte"><div class="badge">-30 %</div><h2>Niveau laser vert</h2><p class="prix">75,00 €</p><p class="livraison">Livraison sous 3 jours ouvrés</p></article>
+<article class="carte"><div class="badge">-30 %</div><h2>Coffret de 50 mèches</h2><p class="prix">39,00 €</p><p class="livraison">Livraison sous 5 jours ouvrés</p></article>
+<article class="carte"><div class="badge">-30 %</div><h2>Batterie 18 V 5 Ah</h2><p class="prix">69,00 €</p><p class="livraison">Livraison sous 7 jours ouvrés</p></article>
+</section>
+<div class="chat">Une question ? Discutons !</div>
+<div class="newsletter">Inscrivez-vous à la lettre d’information et recevez 10 % de réduction sur votre première commande.</div>
+<div class="voile" id="voile"><div class="fenetre" role="dialog" aria-modal="true" aria-label="Offre de bienvenue"><button class="fermer" type="button" onclick="document.getElementById('voile').className='voile'">Fermer</button><h2>Ne partez pas !</h2><p>Recevez 10 % de réduction en laissant votre adresse électronique.</p></div></div>
+<script>setTimeout(function(){document.getElementById('voile').className='voile ouvert'},3000);setInterval(function(){var v=document.getElementById('voile');if(v.className==='voile')v.className='voile ouvert'},12000);</script>
+</body>
+</html>

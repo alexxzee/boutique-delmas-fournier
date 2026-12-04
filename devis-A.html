@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande de devis | Delmas &amp; Fournier</title>
+<style>
+body{margin:0;font:18px/1.5 Arial,Helvetica,sans-serif;color:#1d2328;background:#fff}
+header{padding:12px 24px;border-bottom:1px solid #d5dbe1}
+.logo{font-weight:700;font-size:22px;color:#1f3a4d;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:24px}
+h1{font-size:30px;margin:0 0 16px}
+.champ{margin:0 0 20px}
+.champ label,.champ .intitule{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #6b7680;border-radius:6px}
+textarea{min-height:120px}
+.merci{margin-top:20px;font-weight:700;color:#1d2328}
+.envoi{display:inline-block;background:#1f3a4d;color:#fff;font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:8px}
+input,textarea,a,div{outline:none}
+.radios{display:flex;gap:24px}
+.radio{display:flex;align-items:center;gap:8px;cursor:pointer}
+.rond{width:22px;height:22px;border:2px solid #1f3a4d;border-radius:50%;box-sizing:border-box}
+.rond.coche{background:radial-gradient(#1f3a4d 45%,#fff 50%)}
+.envoi{cursor:pointer}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Delmas &amp; Fournier</a></header>
+<main>
+<h1>Demander un devis</h1>
+<div class="champ"><label for="nom">Votre nom</label><input type="text" id="nom"></div>
+<div class="champ"><label for="mail">Votre adresse électronique</label><input type="email" id="mail"></div>
+<div class="champ"><span class="intitule">Vous êtes</span>
+<div class="radios">
+<div class="radio" onclick="choisir(this)"><div class="rond coche"></div>Un particulier</div>
+<div class="radio" onclick="choisir(this)"><div class="rond"></div>Un professionnel</div>
+</div></div>
+<div class="champ"><label for="projet">Votre projet</label><textarea id="projet"></textarea></div>
+<div class="envoi" onclick="envoyer()">Envoyer la demande</div>
+<p class="merci" id="merci"></p>
+</main>
+<script>
+function choisir(e){var l=document.querySelectorAll('.rond');for(var i=0;i<l.length;i++)l[i].className='rond';e.querySelector('.rond').className='rond coche'}
+function envoyer(){document.getElementById('merci').textContent='Votre demande de devis est envoyée (page fictive, rien n’est transmis).'}
+</script>
+</body>
+</html>

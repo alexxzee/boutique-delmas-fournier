@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande de devis | Delmas &amp; Fournier</title>
+<style>
+body{margin:0;font:18px/1.5 Arial,Helvetica,sans-serif;color:#1d2328;background:#fff}
+header{padding:12px 24px;border-bottom:1px solid #d5dbe1}
+.logo{font-weight:700;font-size:22px;color:#1f3a4d;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:24px}
+h1{font-size:30px;margin:0 0 16px}
+.champ{margin:0 0 20px}
+.champ label,.champ .intitule{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #6b7680;border-radius:6px}
+textarea{min-height:120px}
+.merci{margin-top:20px;font-weight:700;color:#1d2328}
+.envoi{display:inline-block;background:#1f3a4d;color:#fff;font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:8px}
+:focus-visible{outline:3px solid #e07b00;outline-offset:3px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.radios{display:flex;gap:24px}
+.radios label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0}
+.envoi{cursor:pointer}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Delmas &amp; Fournier</a></header>
+<main>
+<h1>Demander un devis</h1>
+<form id="f">
+<div class="champ"><label for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"></div>
+<div class="champ"><label for="mail">Votre adresse électronique</label><input type="email" id="mail" autocomplete="email"></div>
+<fieldset class="champ"><legend>Vous êtes</legend>
+<div class="radios">
+<label><input type="radio" name="type" value="particulier" checked> Un particulier</label>
+<label><input type="radio" name="type" value="professionnel"> Un professionnel</label>
+</div></fieldset>
+<div class="champ"><label for="projet">Votre projet</label><textarea id="projet"></textarea></div>
+<button type="submit" class="envoi">Envoyer la demande</button>
+<p class="merci" id="merci" role="status"></p>
+</form>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('merci').textContent='Votre demande de devis est envoyée (page fictive, rien n’est transmis).'});
+</script>
+</body>
+</html>

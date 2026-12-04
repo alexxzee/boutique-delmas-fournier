@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil | Delmas &amp; Fournier</title>
+<style>
+body{margin:0;font:18px/1.5 Arial,Helvetica,sans-serif;color:#1d2328;background:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;border-bottom:1px solid #d5dbe1}
+.logo{font-weight:700;font-size:22px;color:#1f3a4d;text-decoration:none}
+a{color:#0b4f8a}
+h1{margin:0 0 12px;font-size:32px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+details{position:relative}
+summary{cursor:pointer;font-weight:700;padding:8px 12px;border:2px solid #1f3a4d;border-radius:8px;list-style:none}
+details ul{flex-direction:column;gap:12px;padding:12px 4px}
+.menu-large{display:block}.menu-etroit{display:none}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:24px}
+.carte{border:1px solid #d5dbe1;border-radius:8px;padding:16px}
+.carte h3{margin:0 0 8px;font-size:20px}
+.carte p{margin:0}
+.hero{padding:40px 24px;background:#eef1f4}
+@media (max-width:760px){.menu-large{display:none}.menu-etroit{display:block}}
+</style>
+</head>
+<body>
+<div>
+<header>
+<a class="logo" href="#">Delmas &amp; Fournier</a>
+<nav aria-label="Menu principal"><div class="menu-large"><ul><li><a href="#">Perforateurs</a></li><li><a href="#">Visseuses</a></li><li><a href="#">Accessoires</a></li><li><a href="#">Promotions</a></li><li><a href="#">Contact</a></li></ul></div><details class="menu-etroit"><summary>Menu</summary><ul><li><a href="#">Perforateurs</a></li><li><a href="#">Visseuses</a></li><li><a href="#">Accessoires</a></li><li><a href="#">Promotions</a></li><li><a href="#">Contact</a></li></ul></details></nav>
+</header>
+<main>
+<section class="hero">
+<h1>L’outillage des pros, désormais pour tous</h1>
+<p>Perforateurs, visseuses et accessoires, livrés chez vous ou en point relais.</p>
+</section>
+<section class="cartes">
+<article class="carte"><h3>Perforateur sans fil 18 V</h3><p>Batterie 18 V 5 Ah fournie, mandrin SDS+, mallette.</p></article>
+<article class="carte"><h3>Visseuse à chocs 12 V</h3><p>Compacte et légère, deux batteries et chargeur rapide.</p></article>
+<article class="carte"><h3>Coffret de 50 mèches</h3><p>Béton, bois et métal, rangées dans un coffret rigide.</p></article>
+</section>
+</main>
+</div>
+</body>
+</html>
