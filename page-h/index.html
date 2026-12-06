@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retour d'un article - Delmas & Fournier</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1F2933;background:#fff;line-height:1.5}
+header{background:#1F2933;padding:16px 32px}
+header a{color:#fff;margin-right:24px;text-decoration:none;font-weight:bold}
+main{width:680px;margin:32px auto;padding:0 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.intro{margin:0 0 24px}
+.regle{display:block;margin:0 0 24px;border-radius:4px}
+.etiq{display:block;font-weight:bold;margin:0 0 4px}
+input,textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;padding:10px;font:inherit;border:2px solid #5A6670;border-radius:4px}
+.aide{color:#A6A6A6;font-size:.9rem;margin:0 0 16px}
+.motifs{margin:0 0 16px}
+.choix{display:block;box-sizing:border-box;width:100%;margin:0 0 8px;padding:10px 12px;border:2px solid #5A6670;border-radius:4px;cursor:pointer}
+.choix.actif{background:#DCE9F5;border-color:#1F4E79;font-weight:bold}
+.erreur{color:#B3261E;margin:0 0 16px}
+.erreur[hidden],.succes[hidden]{display:none}
+.succes{background:#E3F4E8;border:2px solid #2E7D4F;border-radius:4px;padding:12px;margin:16px 0 0}
+button{background:#1F4E79;color:#fff;border:0;border-radius:4px;padding:12px 24px;font:bold 1rem Arial,Helvetica,sans-serif;cursor:pointer}
+footer{width:680px;margin:48px auto 24px;padding:0 24px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<a href="#">Mon compte</a><a href="#">Mes commandes</a>
+</header>
+<main>
+<h1>Retourner un article</h1>
+<p class="intro">Remplissez ce formulaire pour renvoyer un article reçu dans votre commande.</p>
+<img class="regle" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='632' height='88' viewBox='0 0 632 88'%3E%3Crect width='632' height='88' rx='4' fill='%23FCEBDD'/%3E%3Ctext x='316' y='40' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='%231F2933'%3ERetour accept%C3%A9 sous 14 jours%3C/text%3E%3Ctext x='316' y='68' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='20' fill='%231F2933'%3Epour un article non utilis%C3%A9%3C/text%3E%3C/svg%3E">
+<form id="retour" action="#" novalidate>
+<span class="etiq">Numéro de commande</span>
+<input type="text" name="commande" autocomplete="off">
+<p class="aide">Il figure sur votre confirmation de commande.</p>
+<span class="etiq">Motif du retour</span>
+<div class="motifs" id="motifs">
+<div class="choix" data-motif="defectueux">Article défectueux</div>
+<div class="choix" data-motif="inadapte">L'article ne convient pas</div>
+<div class="choix" data-motif="erreur">Erreur de commande</div>
+</div>
+<p class="erreur" id="erreur" hidden>Choisissez un motif.</p>
+<button type="submit">Envoyer ma demande de retour</button>
+</form>
+<p class="succes" id="succes" hidden>Votre demande de retour est enregistrée.</p>
+</main>
+<footer>
+<a href="#">Mentions légales</a>
+</footer>
+<script>
+var cs=document.querySelectorAll('.choix'),e=document.getElementById('erreur'),s=document.getElementById('succes');
+for(var i=0;i<cs.length;i++){cs[i].addEventListener('click',function(){for(var j=0;j<cs.length;j++){cs[j].classList.remove('actif')}this.classList.add('actif');e.hidden=true})}
+document.getElementById('retour').addEventListener('submit',function(ev){ev.preventDefault();var ok=document.querySelector('.choix.actif')!==null;e.hidden=ok;s.hidden=!ok});
+</script>
+</body>
+</html>
