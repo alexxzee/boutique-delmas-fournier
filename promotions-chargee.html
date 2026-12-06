@@ -35,6 +35,13 @@ h1{font-size:32px;margin:20px 24px 0;animation:clignote 1s steps(2) infinite}
 .fenetre{background:#fff;max-width:420px;padding:28px;border-radius:10px;position:relative;text-align:center}
 .fenetre h2{margin:0 0 8px}
 .fermer{position:absolute;top:2px;right:6px;border:0;background:none;font-size:14px;color:#aaa;cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+.defile{white-space:normal}
+.defile span{animation:none;padding-left:0;display:block}
+.bandeau div{animation:none}
+.bandeau div:nth-child(1){opacity:1}
+h1,.carte,.badge,.chat{animation:none}
+}
 </style>
 </head>
 <body>

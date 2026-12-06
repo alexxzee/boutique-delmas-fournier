@@ -15,6 +15,9 @@ h1{font-size:32px;margin:0 0 8px}
 .carte h2{font-size:20px;margin:0 0 4px}
 .prix{font-size:22px;font-weight:700;margin:0 0 4px}
 .livraison{margin:0}
+.carte{animation:apparition .8s ease-out both}
+@keyframes apparition{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.carte{animation:none}}
 </style>
 </head>
 <body>

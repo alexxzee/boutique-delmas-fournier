@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier - Delmas & Fournier</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1F2933;background:#fff;line-height:1.5}
+header{background:#1F2933;padding:16px 32px}
+header a{color:#fff;text-decoration:none;font-weight:bold}
+main{max-width:720px;margin:32px auto;padding:0 24px}
+h1{font-size:2rem;margin:0 0 24px}
+h2{font-size:1.5rem;margin:0 0 8px}
+.article{display:flex;gap:24px;align-items:flex-start;border:1px solid #5A6670;border-radius:6px;padding:24px}
+.photo{width:240px;height:auto;flex:none;border-radius:4px}
+.detail{flex:1}
+.prix{font-size:1.25rem;font-weight:bold;margin:0 0 16px}
+.champ{margin:0 0 16px}
+.etiq{display:block;font-weight:bold;margin:0 0 4px}
+input[type=number]{width:96px;box-sizing:border-box;padding:10px;font:inherit;border:2px solid #5A6670;border-radius:4px}
+.bouton{display:inline-block;background:#F28C28;color:#fff;border:0;border-radius:4px;padding:12px 24px;font:16px Arial,Helvetica,sans-serif;cursor:pointer}
+.livraison{margin:24px 0 0}
+.livraison a{color:#1F4E79}
+.ajoute{margin:16px 0 0;font-weight:bold}
+.ajoute[hidden]{display:none}
+footer{max-width:720px;margin:48px auto 24px;padding:0 24px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<a href="#">Delmas &amp; Fournier</a>
+</header>
+<main>
+<h1>Votre panier</h1>
+<section class="article">
+<img class="photo" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'%3E%3Crect width='480' height='360' fill='%23EEF1F4'/%3E%3Crect x='30' y='250' width='420' height='60' rx='6' fill='%23C9D1D8'/%3E%3Crect x='60' y='140' width='190' height='60' rx='14' fill='%231F4E79'/%3E%3Crect x='250' y='152' width='86' height='36' fill='%235A6670'/%3E%3Crect x='336' y='164' width='64' height='12' fill='%239AA5AE'/%3E%3Crect x='96' y='196' width='54' height='80' rx='8' fill='%231F2933'/%3E%3Crect x='300' y='214' width='56' height='40' rx='6' fill='%23F28C28'/%3E%3Crect x='370' y='214' width='56' height='40' rx='6' fill='%23F28C28'/%3E%3Crect x='60' y='60' width='150' height='50' rx='6' fill='%235A6670'/%3E%3C/svg%3E">
+<div class="detail">
+<h2>Perforateur sans fil 18 V</h2>
+<p class="prix">189,00 €</p>
+<div class="champ">
+<span class="etiq">Quantité</span>
+<input type="number" id="quantite" name="quantite" value="1" min="1" max="9">
+</div>
+<div class="bouton" id="ajouter">Ajouter au panier</div>
+<p class="ajoute" id="confirmation" hidden>Article ajouté à votre panier.</p>
+<p class="livraison">Livraison offerte dès 100 € d’achat. <a href="#conditions">En savoir plus</a></p>
+</div>
+</section>
+</main>
+<footer id="conditions">
+<p>Conditions de livraison : colis expédié sous 48 heures, livré à l’adresse de votre choix en France métropolitaine. Livraison offerte dès 100 € d’achat.</p>
+</footer>
+<script>
+document.addEventListener('click',function(e){
+var c=document.getElementById('confirmation');
+if(e.target.closest&&e.target.closest('#ajouter')){c.hidden=false}
+});
+</script>
+</body>
+</html>

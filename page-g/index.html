@@ -3,54 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page G - Delmas & Fournier</title>
+<title>Création de compte - Delmas & Fournier</title>
 <style>
 body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1F2933;background:#fff;line-height:1.5}
 header{background:#1F2933;padding:16px 32px}
-header a{color:#fff;text-decoration:none;font-weight:bold;outline:none}
-main{max-width:560px;margin:32px auto;padding:0 24px}
+header a{color:#fff;text-decoration:none;font-weight:bold}
+main{max-width:720px;margin:32px auto;padding:0 24px}
 h1{font-size:2rem;margin:0 0 16px}
+.bandeau{display:block;width:100%;height:auto;margin:0 0 24px;border-radius:4px}
+.formulaire{display:flex;flex-direction:column;min-width:640px}
 .champ{margin:0 0 16px}
-.champ label,.etiq{display:block;font-weight:bold;margin:0 0 4px}
-input{display:block;width:100%;box-sizing:border-box;padding:10px;font:inherit;border:2px solid #CCCCCC;border-radius:4px;outline:none}
+label,.etiq{display:block;font-weight:bold;margin:0 0 4px}
+input[type=text],input[type=email],input[type=password]{display:block;width:100%;box-sizing:border-box;padding:10px;font:inherit;border:2px solid #5A6670;border-radius:4px}
 .aide{color:#A6A6A6;font-size:.9rem;margin:4px 0 0}
-.accord{display:flex;align-items:center;gap:12px;margin:0 0 24px;cursor:pointer}
-.case{width:22px;height:22px;border:2px solid #1F2933;border-radius:3px;flex:none;text-align:center;line-height:18px}
-.case.coche::after{content:"\2713"}
-button{background:#1F4E79;color:#fff;border:0;border-radius:4px;padding:12px 24px;font:bold 1rem Arial,Helvetica,sans-serif;outline:none}
-footer a{outline:none}
-footer{max-width:560px;margin:48px auto 24px;padding:0 24px;font-size:.9rem}
+.erreur{color:#B3261E;font-size:.9rem;margin:4px 0 0}
+.accord{margin:0 0 24px}
+.accord a{color:#1F4E79}
+button,.bouton{background:#1F4E79;color:#fff;border:0;border-radius:4px;padding:12px 24px;font:bold 1rem Arial,Helvetica,sans-serif;cursor:pointer}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}
+.voile{position:fixed;inset:0;background:rgba(31,41,51,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.voile[hidden]{display:none}
+.fenetre{background:#fff;max-width:520px;width:100%;max-height:80vh;border-radius:6px;padding:24px;overflow:auto}
+.fenetre h2{font-size:1.25rem;margin:0 0 12px}
+.fenetre .fermer{float:right;font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px}
+footer{max-width:720px;margin:48px auto 24px;padding:0 24px;font-size:.9rem}
 </style>
 </head>
 <body>
 <header>
-<a href="#" tabindex="3">Se connecter</a>
+<a href="#">Se connecter</a>
 </header>
 <main>
 <h1>Créer votre compte</h1>
-<form action="#" onsubmit="return false">
-<div class="champ">
-<label for="prenom">Prénom</label>
-<input id="prenom" type="text" name="prenom" autocomplete="given-name">
+<img class="bandeau" alt="Remise de 10 % sur votre première commande" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='672' height='96' viewBox='0 0 672 96'%3E%3Crect width='672' height='96' rx='4' fill='%23FCEBDD'/%3E%3Ctext x='336' y='58' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%231F2933'%3ELivraison offerte d%C3%A8s 100 %E2%82%AC%3C/text%3E%3C/svg%3E">
+<form id="inscription" action="#" class="formulaire" novalidate>
+<div class="champ o5">
+<button type="submit">Créer mon compte</button>
 </div>
-<div class="champ">
-<label for="courriel">Adresse e-mail</label>
-<input id="courriel" type="email" name="courriel" autocomplete="email">
-</div>
-<div class="champ">
+<div class="champ o3">
 <span class="etiq">Mot de passe</span>
 <input type="password" name="mdp" autocomplete="new-password">
 <p class="aide">Au moins douze caractères, avec un chiffre.</p>
 </div>
-<div class="accord" onclick="this.querySelector('.case').classList.toggle('coche')">
-<div class="case"></div>
-<span>J’accepte les conditions d’utilisation</span>
+<div class="champ o2">
+<label for="courriel">Adresse e-mail</label>
+<input id="courriel" type="email" name="courriel" autocomplete="email">
+<p class="erreur" id="msg-courriel" hidden>Adresse e-mail invalide.</p>
 </div>
-<button type="submit" tabindex="1">Créer mon compte</button>
+<div class="champ o1">
+<label for="prenom">Prénom</label>
+<input id="prenom" type="text" name="prenom" autocomplete="given-name">
+</div>
+<div class="accord o4">
+<input id="accord" type="checkbox" name="accord">
+<label for="accord" style="display:inline">J’accepte les <a href="#cgu" id="ouvrir-cgu">conditions générales</a></label>
+</div>
 </form>
 </main>
 <footer>
-<a href="#" tabindex="2">Mentions légales</a>
+<a href="#">Mentions légales</a>
 </footer>
+<div class="voile" id="voile" hidden>
+<div class="fenetre" id="cgu">
+<span class="fermer" id="fermer-cgu">&times;</span>
+<h2>Conditions générales</h2>
+<p>Le compte est personnel. Vous pouvez le supprimer à tout moment depuis la page Mon compte.</p>
+<p>Nous utilisons votre adresse e-mail pour confirmer vos commandes et vous prévenir des livraisons.</p>
+<p><a href="#cgu" id="lien-cgu">Lire la politique de confidentialité</a></p>
+</div>
+</div>
+<script>
+var f=document.getElementById('inscription'),v=document.getElementById('voile');
+var m=document.getElementById('msg-courriel'),c=document.getElementById('courriel');
+f.addEventListener('submit',function(e){e.preventDefault();m.hidden=!(c.value.indexOf('@')<1)});
+document.getElementById('ouvrir-cgu').addEventListener('click',function(e){e.preventDefault();v.hidden=false;document.getElementById('lien-cgu').focus()});
+document.getElementById('lien-cgu').addEventListener('click',function(e){e.preventDefault()});
+document.getElementById('fermer-cgu').addEventListener('click',function(){v.hidden=true});
+document.addEventListener('keydown',function(e){if(!v.hidden&&e.key==='Tab'){e.preventDefault();document.getElementById('lien-cgu').focus()}});
+</script>
 </body>
 </html>
